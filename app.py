@@ -27,6 +27,7 @@ def upload():
     path = os.path.join(UPLOAD_FOLDER, name)
     file.save(path)
 
+
     try:
         segments, info = model.transcribe(path)
         text = " ".join(s.text.strip() for s in segments)
