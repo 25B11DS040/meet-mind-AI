@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeetMind - Meeting Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h2>MeetMind</h2>
+    <span>AI Meeting Analyzer</span>
+</header>
+
+<main>
+    <section class="welcome">
+        <p>WORKSPACE / MEETING ANALYZER</p>
+        <h1>Meeting Analyzer</h1>
+        <h2>Turn conversations into clear action.</h2>
+        <p>Generate summaries, decisions, tasks and deadline reminders.</p>
+    </section>
+
+    <section class="stats">
+        <div class="card">
+            <h3>Total Words</h3>
+            <h1 id="words">0</h1>
+        </div>
+        <div class="card">
+            <h3>Sentences</h3>
+            <h1 id="sentences">0</h1>
+        </div>
+        <div class="card">
+            <h3>Action Items</h3>
+            <h1 id="actions">0</h1>
+        </div>
+        <div class="card">
+            <h3>Decisions</h3>
+            <h1 id="decisions">0</h1>
+        </div>
+    </section>
+
+    <section class="workspace">
+        <div class="panel">
+            <h2>Meeting Details</h2>
+
+            <label>Meeting Title</label>
+            <input type="text" id="meetingTitle"
+                   placeholder="Enter meeting title">
+
+            <label>Meeting Conversation</label>
+            <textarea id="transcript" rows="12"
+                placeholder="Enter meeting conversation here..."></textarea>
+
+            <button onclick="analyzeMeeting()">Analyze Meeting</button>
+
+            <hr>
+
+            <h3>Audio Upload</h3>
+            <input type="file" id="audioFile" accept="audio/*">
+            <button onclick="uploadAudio()">Upload Audio</button>
+
+            <h3>Audio Recording</h3>
+            <button onclick="startRecording()">Start Recording</button>
+            <button onclick="stopRecording()">Stop Recording</button>
+
+            <div id="recordingResult"></div>
+        </div>
+
+        <div class="panel results">
+            <h2>Analysis Results</h2>
+
+            <h3>Meeting Summary</h3>
+            <p id="summary">Your meeting summary will appear here.</p>
+
+            <h3>Important Decisions</h3>
+            <ul id="decisionList"></ul>
+
+            <h3>Action Items</h3>
+            <ul id="actionList"></ul>
+
+            <button onclick="downloadCSV()">Download CSV</button>
+        </div>
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

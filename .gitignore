@@ -1,0 +1,19 @@
+# Virtual environment
+venv/
+.venv/
+
+# User uploaded audio/video files
+uploads/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local environment & database files
+.env
+database/*.db
+*.sqlite3
+
+# OS files
+.DS_Store
+Thumbs.db
